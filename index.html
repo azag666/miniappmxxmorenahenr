@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title data-i18n="page_title">📸 Perfil de Vitória ✨ | Pago Seguro</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        primary: '#0F172A', accent: '#3B82F6', success: '#10B981',
+                        surface: '#F8FAFC', border: '#E2E8F0',
+                        of: { blue: '#00AFF0', darkBlue: '#009ce0' }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar { width: 0px; background: transparent; }
+        @keyframes scaleUp { 0% { transform: scale(0.95); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        .scale-up { animation: scaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .payment-tab.active { border-color: #3B82F6; background-color: #EFF6FF; color: #1D4ED8; font-weight: 700; }
+        .payment-tab { transition: all 0.2s ease; }
+        .video-locked { filter: blur(10px) brightness(0.6); transition: all 0.5s ease; pointer-events: none; }
+        .lang-btn { transition: all 0.2s; }
+        .lang-btn:active { transform: scale(0.96); }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-accent selection:text-white">
+
+    <!-- Modal de Seleção de Idioma (Focado no México) -->
+    <div id="language-modal" class="fixed inset-0 bg-slate-900/80 z-[100] flex items-center justify-center backdrop-blur-md transition-opacity duration-300 px-4">
+        <div class="bg-white p-6 rounded-[2rem] w-full max-w-sm text-center shadow-2xl scale-up border border-slate-100">
+            <div class="w-14 h-14 bg-blue-50 text-accent rounded-full flex items-center justify-center mx-auto mb-3">
+                <i class="fa-solid fa-earth-americas text-2xl"></i>
+            </div>
+            <h2 class="text-xl font-black text-primary mb-1 tracking-tight">Bienvenido</h2>
+            <p class="text-slate-500 text-[11px] mb-5 font-medium uppercase tracking-wider">Elige para continuar</p>
+            
+            <div class="flex flex-col gap-2.5">
+                <button onclick="chooseLanguageInit('es')" class="lang-btn w-full bg-slate-50 hover:bg-slate-100 border border-accent text-accent font-bold py-3 px-4 rounded-xl flex items-center gap-3 shadow-sm">
+                    <span class="text-xl w-8">🇲🇽</span> Español (México)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Conteúdo Principal -->
+    <div id="main-content" class="w-full flex flex-col justify-center items-center relative min-h-screen blur-sm transition-all duration-500 pointer-events-none">
+        <div class="w-full max-w-md bg-white min-h-screen shadow-xl flex flex-col overflow-hidden text-left mx-auto relative border-x border-slate-100">
+            
+            <!-- Header Global -->
+            <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-border flex items-center justify-between px-4 py-3">
+                <div class="flex items-center gap-1.5 text-slate-700 font-semibold text-xs uppercase tracking-wide">
+                    <i class="fa-solid fa-lock text-success"></i> 
+                    <span data-i18n="header_secure">Pago Seguro</span>
+                </div>
+                <div class="flex gap-2">
+                    <button class="text-lg opacity-100 transition-opacity">🇲🇽</button>
+                </div>
+            </header>
+
+            <main class="flex-1 overflow-y-auto pb-40">
+                <div class="relative">
+                    <img src="https://i.postimg.cc/65vV6Y4f/download.gif" class="h-32 w-full object-cover bg-slate-200">
+                    <div class="absolute -bottom-10 left-5">
+                        <div class="w-20 h-20 rounded-2xl border-4 border-white bg-slate-200 shadow-md overflow-hidden relative">
+                            <img src="https://pub-28caac552342447180cf13cbc92a202d.r2.dev/insta/5062470728120208710.jpg" class="w-full h-full object-cover">
+                            <div class="absolute bottom-0 right-0 w-4 h-4 bg-green-500 border-2 border-white rounded-full"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-12 px-5 pb-5">
+                    <div class="flex items-center gap-1.5">
+                        <h2 class="text-2xl font-bold tracking-tight text-primary">Vitoria</h2>
+                        <i class="fa-solid fa-circle-check text-accent text-sm mt-1"></i>
+                    </div>
+                    <p class="text-slate-500 text-sm mb-3">@vitoriaaa.</p>
+                    
+                    <p class="text-sm text-slate-600 leading-relaxed font-medium mb-4" data-i18n="bio_text">
+                        Desbloquea ahora para tener acceso instantáneo a mi archivo privado completo. 😈
+                    </p>
+
+                    <div class="bg-slate-50 border border-slate-100 rounded-xl p-3 flex items-start gap-3">
+                        <i class="fa-solid fa-eye-slash text-slate-400 mt-0.5"></i>
+                        <div>
+                            <p class="text-xs font-bold text-slate-700 uppercase tracking-wide" data-i18n="discreet_title">Facturación 100% Discreta</p>
+                            <p class="text-[11px] text-slate-500 mt-0.5" data-i18n="discreet_desc">Tu privacidad está garantizada. Ningún término para adultos aparecerá en tu estado de cuenta.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="px-5 py-6 bg-slate-50 border-t border-b border-border shadow-inner">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-sm font-bold text-slate-800 uppercase tracking-wider" data-i18n="preview_title">Vista Previa</h3>
+                        <span class="text-[10px] bg-red-100 text-red-600 font-black px-2 py-1 rounded-full animate-pulse uppercase tracking-widest" data-i18n="free_sample">Muestra Gratis</span>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-3 mb-4">
+                        <div class="video-container relative rounded-xl overflow-hidden bg-black aspect-[3/4] group shadow-sm cursor-pointer border border-slate-200">
+                            <video class="preview-video w-full h-full object-cover" playsinline preload="metadata">
+                                <source src="https://pub-28caac552342447180cf13cbc92a202d.r2.dev/insta/v_7.mp4" type="video/mp4">
+                            </video>
+                            <div class="play-overlay absolute inset-0 flex items-center justify-center bg-black/10 transition-opacity">
+                                <div class="w-10 h-10 bg-white/40 backdrop-blur-sm rounded-full flex items-center justify-center text-white shadow-lg">
+                                    <i class="fa-solid fa-play ml-1"></i>
+                                </div>
+                            </div>
+                            <div class="locked-overlay hidden absolute inset-0 bg-slate-900/70 backdrop-blur-[2px] flex flex-col items-center justify-center text-white p-2 text-center z-10 transition-opacity">
+                                <i class="fa-solid fa-lock text-3xl mb-2 text-accent"></i>
+                                <span class="text-[10px] font-black uppercase tracking-widest mb-1 text-red-400" data-i18n="time_out">Tiempo Agotado</span>
+                                <span class="text-[9px] leading-tight text-slate-300 font-medium uppercase tracking-wider" data-i18n="subscribe_full">Suscríbete para ver completo</span>
+                            </div>
+                        </div>
+                        
+                        <div class="video-container relative rounded-xl overflow-hidden bg-black aspect-[3/4] group shadow-sm cursor-pointer border border-slate-200">
+                            <video class="preview-video w-full h-full object-cover" playsinline preload="metadata">
+                                <source src="https://pub-28caac552342447180cf13cbc92a202d.r2.dev/insta/0Xh6U0D3azPgvKIT.mp4" type="video/mp4">
+                            </video>
+                            <div class="play-overlay absolute inset-0 flex items-center justify-center bg-black/10 transition-opacity">
+                                <div class="w-10 h-10 bg-white/40 backdrop-blur-sm rounded-full flex items-center justify-center text-white shadow-lg">
+                                    <i class="fa-solid fa-play ml-1"></i>
+                                </div>
+                            </div>
+                            <div class="locked-overlay hidden absolute inset-0 bg-slate-900/70 backdrop-blur-[2px] flex flex-col items-center justify-center text-white p-2 text-center z-10 transition-opacity">
+                                <i class="fa-solid fa-lock text-3xl mb-2 text-accent"></i>
+                                <span class="text-[10px] font-black uppercase tracking-widest mb-1 text-red-400" data-i18n="time_out">Tiempo Agotado</span>
+                                <span class="text-[9px] leading-tight text-slate-300 font-medium uppercase tracking-wider" data-i18n="subscribe_full">Suscríbete para ver completo</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-2 relative rounded-xl overflow-hidden bg-gray-200 h-24 flex items-center justify-center bg-[url('https://i.postimg.cc/59FpjxZN/download-(1).gif')] bg-cover bg-center shadow-md border border-slate-200">
+                        <div class="absolute inset-0 backdrop-blur-sm bg-black/70"></div>
+                        <div class="relative z-10 flex items-center justify-center gap-4">
+                            <i class="fa-solid fa-unlock-keyhole text-3xl text-white opacity-90"></i>
+                            <div class="flex flex-col">
+                                <span class="text-white font-black text-xl leading-none tracking-tight">+ 100 <span data-i18n="media_word">Archivos</span></span>
+                                <span class="text-slate-300 text-[10px] uppercase tracking-wider mt-1 font-semibold" data-i18n="auto_release">Disponible tras confirmación</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Painel de Preços Global -->
+                <div class="px-5 py-6 bg-white" id="payment-section">
+                    <div class="bg-surface border border-border rounded-2xl p-5 mb-4 shadow-sm">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-sm font-bold text-slate-700" data-i18n="plan_name">Acceso VIP Vitalicio</span>
+                            <span class="text-[10px] font-black text-success bg-success/10 px-2 py-1 rounded-md uppercase tracking-wider" data-i18n="instant_access">Acceso Inmediato</span>
+                        </div>
+                        <div class="flex items-end justify-between mt-4 border-t border-slate-200 pt-3">
+                            <span class="text-xs text-slate-500 uppercase font-bold tracking-wider" data-i18n="total_pay">Total a pagar</span>
+                            <div class="text-right">
+                                <p class="text-xs text-slate-400 line-through mb-0.5 font-semibold" id="display-old-price">$ 299.00</p>
+                                <p class="text-3xl font-black text-primary tracking-tight" id="display-price">$ 140.00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="px-5 pb-8 flex flex-col gap-3 text-[11px] text-slate-500 font-medium">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-shield-halved text-success text-sm"></i>
+                        <span data-i18n="guarantee_1">Entorno encriptado 256-bits. Tus datos están seguros.</span>
+                    </div>
+                </div>
+            </main>
+
+            <!-- CTA Fixo (SPEI) -->
+            <div class="absolute bottom-0 left-0 w-full bg-white/95 backdrop-blur-md border-t border-border p-4 shadow-[0_-10px_30px_rgba(0,0,0,0.05)] z-40">
+                <button onclick="handleCheckoutAction()" id="main-checkout-btn" class="w-full bg-[#10B981] hover:bg-[#059669] text-white rounded-xl py-4 px-4 font-black text-[15px] transition-all flex items-center justify-center gap-2 shadow-lg shadow-green-500/30 active:scale-[0.98]">
+                    <i class="fa-solid fa-building-columns" id="btn-icon"></i>
+                    <span id="btn-text" data-i18n="btn_pay_spei">PAGAR CON SPEI</span>
+                </button>
+            </div>
+
+            <!-- Modal SPEI -->
+            <div id="spei-modal-overlay" class="fixed inset-0 bg-slate-900/60 z-50 hidden opacity-0 transition-opacity backdrop-blur-sm" onclick="closeSpeiModal()"></div>
+            <div id="spei-modal" class="fixed bottom-0 left-0 w-full bg-white rounded-t-[2rem] z-50 hidden flex-col shadow-2xl max-h-[90vh] overflow-y-auto transition-transform translate-y-full duration-300">
+                <div class="flex justify-center p-3">
+                    <div class="w-12 h-1.5 bg-slate-200 rounded-full"></div>
+                </div>
+                <div class="px-6 pb-8 text-center relative">
+                    <button onclick="closeSpeiModal()" class="absolute right-4 top-0 w-8 h-8 flex items-center justify-center bg-slate-100 rounded-full text-slate-500 hover:bg-slate-200">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                    <div class="inline-flex items-center justify-center w-12 h-12 bg-green-50 text-success rounded-full mb-3">
+                        <i class="fa-solid fa-money-bill-transfer text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-1" data-i18n="spei_title">Transferencia SPEI</h3>
+                    <p class="text-slate-500 text-sm mb-6" data-i18n="spei_desc">Transfiere el monto exacto a la CLABE de abajo. Tu acceso se liberará automáticamente.</p>
+                    
+                    <div class="text-left bg-surface border border-border p-4 rounded-xl mb-4 shadow-sm">
+                        <div class="mb-3">
+                            <span class="text-[10px] uppercase font-bold text-slate-400">Banco</span>
+                            <p class="text-sm font-semibold text-slate-800">STP (Sistema de Transferencia y Pagos)</p>
+                        </div>
+                        <div class="mb-3">
+                            <span class="text-[10px] uppercase font-bold text-slate-400">Beneficiario</span>
+                            <p class="text-sm font-semibold text-slate-800">Zypher Servicos</p>
+                        </div>
+                        <div>
+                            <span class="text-[10px] uppercase font-bold text-slate-400">Monto a depositar</span>
+                            <p class="text-lg font-black text-primary" id="spei-amount">$ 140.00 MXN</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-surface border border-border rounded-xl flex flex-col p-1.5 mb-2 shadow-inner">
+                        <span class="text-[10px] uppercase font-bold text-slate-500 mt-1 ml-2 text-left">CLABE (18 dígitos)</span>
+                        <div class="flex items-center mt-1">
+                            <input type="text" id="spei-clabe" readonly value="684180330073951891" class="bg-transparent text-sm font-black text-slate-800 w-full px-2 outline-none tracking-widest truncate">
+                            <button onclick="copyClabe()" class="bg-primary text-white px-5 py-2.5 rounded-lg text-sm font-bold active:scale-95 transition-transform whitespace-nowrap shadow-md" data-i18n="btn_copy">Copiar</button>
+                        </div>
+                    </div>
+                    <p id="copy-msg" class="text-sm text-success font-medium h-5 opacity-0 transition-opacity mb-2" data-i18n="msg_copied">¡CLABE copiada!</p>
+                    
+                    <button onclick="verifyPaymentRedirect()" class="w-full bg-success hover:bg-emerald-600 text-white font-bold py-4 rounded-xl transition-all shadow-md flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-circle-check"></i> <span data-i18n="btn_verify">¡Ya pagué! Liberar acceso</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Downsell Modal -->
+            <div id="dynamic-offer-overlay" class="fixed inset-0 bg-slate-900/90 z-[200] hidden opacity-0 transition-opacity duration-300 backdrop-blur-sm flex items-center justify-center p-4">
+                <div class="bg-white rounded-[2rem] p-6 text-center max-w-sm w-full shadow-2xl scale-up relative overflow-hidden border border-slate-100">
+                    <div class="w-14 h-14 bg-red-50 text-red-600 rounded-full flex items-center justify-center mx-auto mb-4 shadow-sm">
+                         <i class="fa-solid fa-triangle-exclamation text-2xl animate-pulse"></i>
+                    </div>
+                    <h2 class="text-2xl font-black text-red-600 uppercase mb-2 tracking-tight" data-i18n="offer_title">¡ESPERA!</h2>
+                    <p class="text-slate-500 text-sm mb-6 leading-relaxed" data-i18n="offer_desc">¡Compra ahora con descuento y recibe los videos al instante! ¡Lo tomas o lo dejas!</p>
+                    
+                    <div class="bg-red-50 border border-red-100 rounded-2xl p-5 mb-6 shadow-inner">
+                        <p class="text-[11px] text-red-500 uppercase font-bold tracking-widest mb-2" data-i18n="exclusive_offer">Oferta Exclusiva</p>
+                        <div class="flex items-center justify-center gap-3">
+                            <p id="offer-old-price" class="text-red-300 line-through font-semibold text-sm">$ 140.00</p>
+                            <p id="offer-new-price" class="text-4xl font-black text-red-600 tracking-tighter">$ 89.00</p>
+                        </div>
+                    </div>
+                    
+                    <button onclick="acceptOffer()" class="w-full bg-red-600 hover:bg-red-700 text-white font-black py-4 rounded-xl text-lg uppercase tracking-wide mb-3 shadow-lg transition-colors" data-i18n="btn_offer">DESBLOQUEAR CON DESCUENTO</button>
+                    <button onclick="rejectOffer()" class="text-slate-400 text-xs uppercase tracking-wider font-semibold hover:text-slate-600 transition-colors p-2" data-i18n="btn_reject">No, quiero perder la oportunidad</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        let isProcessing = false;
+        let offerShown = false;
+        let isDownsell = false;
+
+        const mxnData = {
+            symbol: '$',
+            price: 140.00,
+            oldPrice: 299.00,
+            offerPrice: 89.00,
+            clabe: '684180330073951891'
+        };
+
+        const translations = {
+            es: {
+                page_title: "📸 Perfil de Vitória ✨ | Pago Seguro",
+                header_secure: "Pago Seguro",
+                bio_text: "Desbloquea ahora para tener acceso instantáneo a mi archivo privado completo. 😈",
+                discreet_title: "Facturación 100% Discreta",
+                discreet_desc: "Tu privacidad está garantizada. Ningún término para adultos aparecerá en tu estado de cuenta.",
+                preview_title: "Vista Previa",
+                free_sample: "Muestra Gratis",
+                time_out: "Tiempo Agotado",
+                subscribe_full: "Suscríbete para ver completo",
+                media_word: "Archivos",
+                auto_release: "Disponible tras confirmación",
+                plan_name: "Acceso VIP Vitalicio",
+                instant_access: "Acceso Inmediato",
+                total_pay: "Total a pagar",
+                guarantee_1: "Entorno encriptado 256-bits. Tus datos están seguros.",
+                btn_pay_spei: "PAGAR CON SPEI",
+                spei_title: "Transferencia SPEI",
+                spei_desc: "Transfiere el monto exacto a la CLABE de abajo. Tu acceso se liberará automáticamente.",
+                btn_copy: "Copiar",
+                msg_copied: "¡CLABE copiada!",
+                btn_verify: "¡Ya pagué! Liberar acceso",
+                offer_title: "¡ESPERA!",
+                offer_desc: "¡Compra ahora con descuento y recibe los videos al instante! ¡Lo tomas o lo dejas!",
+                exclusive_offer: "Oferta Exclusiva",
+                btn_offer: "DESBLOQUEAR CON DESCUENTO",
+                btn_reject: "No, quiero perder la oportunidad"
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            setupOneTimeVideos();
+            if (window.Telegram && window.Telegram.WebApp) {
+                Telegram.WebApp.ready();
+                if (Telegram.WebApp.BackButton && Telegram.WebApp.isVersionAtLeast && Telegram.WebApp.isVersionAtLeast('6.1')) {
+                    Telegram.WebApp.BackButton.show();
+                    Telegram.WebApp.onEvent('backButtonClicked', triggerNextOffer);
+                }
+            }
+        });
+
+        function chooseLanguageInit(lang) {
+            setLanguage(lang);
+            updatePriceUI();
+
+            const modal = document.getElementById('language-modal');
+            const content = document.getElementById('main-content');
+            
+            modal.style.opacity = '0';
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                content.classList.remove('blur-sm', 'pointer-events-none');
+            }, 300);
+        }
+
+        function setLanguage(lang) {
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    if (el.tagName === 'TITLE') document.title = translations[lang][key];
+                    else el.innerText = translations[lang][key];
+                }
+            });
+        }
+
+        function formatPrice(val) {
+            return val.toFixed(2);
+        }
+
+        function updatePriceUI() {
+            const activePrice = isDownsell ? mxnData.offerPrice : mxnData.price;
+            const activeOld = isDownsell ? mxnData.price : mxnData.oldPrice;
+
+            document.getElementById('display-price').innerText = `${mxnData.symbol} ${formatPrice(activePrice)}`;
+            document.getElementById('display-old-price').innerText = `${mxnData.symbol} ${formatPrice(activeOld)}`;
+            document.getElementById('spei-amount').innerText = `${mxnData.symbol} ${formatPrice(activePrice)} MXN`;
+        }
+
+        function handleCheckoutAction() {
+            openSpeiModal();
+        }
+
+        function setupOneTimeVideos() {
+            const containers = document.querySelectorAll('.video-container');
+            containers.forEach(container => {
+                const video = container.querySelector('.preview-video');
+                const playOverlay = container.querySelector('.play-overlay');
+                const lockedOverlay = container.querySelector('.locked-overlay');
+                let hasPlayed = false;
+                
+                const lockContent = () => {
+                    if (typeof video.pause === 'function') video.pause();
+                    video.classList.add('video-locked'); 
+                    lockedOverlay.classList.remove('hidden'); 
+                    container.isLocked = true;
+                };
+
+                container.addEventListener('click', () => {
+                    if (container.isLocked) {
+                        document.getElementById('payment-section').scrollIntoView({ behavior: 'smooth' });
+                        return;
+                    }
+                    if (!hasPlayed) {
+                        hasPlayed = true;
+                        playOverlay.classList.add('hidden'); 
+                        if (typeof video.play === 'function') {
+                            const playPromise = video.play();
+                            if (playPromise !== undefined) {
+                                playPromise.then(() => setTimeout(lockContent, 3000)).catch(() => setTimeout(lockContent, 3000));
+                            }
+                        } else {
+                            setTimeout(lockContent, 3000);
+                        }
+                    }
+                });
+            });
+        }
+
+        function triggerNextOffer() {
+            if (offerShown) {
+                window.location.reload(); 
+                return;
+            }
+            offerShown = true;
+            
+            document.getElementById('offer-old-price').innerText = `${mxnData.symbol} ${formatPrice(mxnData.price)}`;
+            document.getElementById('offer-new-price').innerText = `${mxnData.symbol} ${formatPrice(mxnData.offerPrice)}`;
+            
+            const overlay = document.getElementById('dynamic-offer-overlay');
+            overlay.classList.remove('hidden');
+            setTimeout(() => overlay.classList.replace('opacity-0', 'opacity-100'), 10);
+            
+            document.querySelectorAll('.preview-video').forEach(v => {
+                if (typeof v.pause === 'function') v.pause();
+            });
+        }
+
+        function acceptOffer() {
+            isDownsell = true;
+            updatePriceUI();
+            const overlay = document.getElementById('dynamic-offer-overlay');
+            overlay.classList.replace('opacity-100', 'opacity-0');
+            setTimeout(() => overlay.classList.add('hidden'), 300);
+            
+            handleCheckoutAction();
+        }
+
+        function rejectOffer() {
+            window.location.reload();
+        }
+
+        function openSpeiModal() {
+            const modal = document.getElementById('spei-modal');
+            const overlay = document.getElementById('spei-modal-overlay');
+            overlay.classList.remove('hidden');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                overlay.classList.replace('opacity-0', 'opacity-100');
+                modal.classList.remove('translate-y-full');
+            }, 10);
+            document.querySelectorAll('.preview-video').forEach(v => {
+                if (typeof v.pause === 'function') v.pause();
+            });
+        }
+
+        function closeSpeiModal() {
+            const modal = document.getElementById('spei-modal');
+            const overlay = document.getElementById('spei-modal-overlay');
+            overlay.classList.replace('opacity-100', 'opacity-0');
+            modal.classList.add('translate-y-full');
+            setTimeout(() => {
+                overlay.classList.add('hidden');
+                modal.classList.add('hidden');
+                triggerNextOffer();
+            }, 300);
+        }
+
+        function copyClabe() {
+            const clabeInput = document.getElementById('spei-clabe');
+            clabeInput.select();
+            navigator.clipboard.writeText(clabeInput.value).then(() => {
+                const msg = document.getElementById('copy-msg');
+                msg.classList.replace('opacity-0', 'opacity-100');
+                setTimeout(() => msg.classList.replace('opacity-100', 'opacity-0'), 2500);
+            });
+        }
+
+        function verifyPaymentRedirect() {
+            // Lógica para verificar o pagamento SPEI (se houver Webhook) 
+            // ou redirecionar o usuário para o conteúdo.
+            alert("Verificando pago...");
+        }
+    </script>
+</body>
+</html>
